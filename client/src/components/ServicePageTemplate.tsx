@@ -34,6 +34,7 @@ interface ServicePageProps {
   faqs: FAQ[];
   breadcrumbLabel: string;
   serviceTestimonial?: { name: string; role: string; text: string; initials: string; };
+  relatedCampaign?: { href: string; label: string; title: string; description: string; };
 }
 
 function FAQItem({ q, a }: FAQ) {
@@ -140,7 +141,7 @@ export default function ServicePageTemplate({
   pageTitle, metaDescription, keywords, canonicalPath, schemaService,
   heroTitle, heroSubtitle, heroUrgency, badgeText, intro,
   benefits, processSteps, whatWeOffer, whyChooseUs, faqs,
-  breadcrumbLabel, serviceTestimonial,
+  breadcrumbLabel, serviceTestimonial, relatedCampaign,
 }: ServicePageProps) {
 
   const geo = useGeoLocation();
@@ -235,6 +236,15 @@ export default function ServicePageTemplate({
               <p style={{ fontSize: "1rem", color: "rgba(255,255,255,0.78)", lineHeight: "1.75", marginBottom: "1.5rem" }}>
                 {heroSubtitle}
               </p>
+
+              {relatedCampaign && (
+                <aside style={{ margin: "0 0 1.5rem", padding: "1rem 1.1rem", borderLeft: "3px solid #c9a84c", background: "rgba(255,255,255,0.07)", borderRadius: "0 8px 8px 0" }}>
+                  <p style={{ color: "#c9a84c", fontWeight: 800, fontSize: "0.72rem", letterSpacing: "0.1em", margin: "0 0 0.3rem" }}>DIGITAL TAX REPORTING</p>
+                  <h2 style={{ color: "white", fontFamily: "'Playfair Display', serif", fontSize: "1.05rem", margin: "0 0 0.35rem" }}>{relatedCampaign.title}</h2>
+                  <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.86rem", lineHeight: 1.6, margin: "0 0 0.7rem" }}>{relatedCampaign.description}</p>
+                  <Link href={relatedCampaign.href} style={{ color: "#c9a84c", fontWeight: 800, fontSize: "0.85rem", textDecoration: "none" }}>{relatedCampaign.label} →</Link>
+                </aside>
+              )}
 
               {heroUrgency && (
                 <div style={{ backgroundColor: "rgba(214,48,49,0.15)", border: "1px solid rgba(214,48,49,0.35)", borderRadius: "8px", padding: "0.875rem 1.25rem", marginBottom: "1.75rem", display: "flex", alignItems: "flex-start", gap: "0.625rem" }}>

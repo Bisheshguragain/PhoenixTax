@@ -531,4 +531,59 @@
     .container { padding-left: 0.875rem; padding-right: 0.875rem; }
     .urgency-badge { font-size: 0.75rem; padding: 0.25rem 0.625rem; }
   }
+
+  /* MTD ITSA campaign: navy/oxblood/gold editorial conversion layout. */
+  .mtd-itsa-page .btn-red,
+  .mtd-itsa-page .btn-gold,
+  .mtd-itsa-page .btn-whatsapp,
+  .mtd-itsa-page .btn-outline-red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.45rem;
+    border: 1px solid transparent;
+    font-family: "Inter", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .mtd-itsa-page .btn-red { background: #d63031; color: #fff; box-shadow: 0 5px 18px rgba(214, 48, 49, 0.3); }
+  .mtd-itsa-page .btn-gold { background: #c9a84c; color: #1a1a2e; box-shadow: 0 5px 18px rgba(201, 168, 76, 0.25); }
+  .mtd-itsa-page .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 5px 18px rgba(37, 211, 102, 0.25); }
+  .mtd-itsa-page .btn-outline-red { color: #c2292a; background: transparent; border-color: #d63031; }
+  .mtd-itsa-page .btn-red:hover,
+  .mtd-itsa-page .btn-gold:hover,
+  .mtd-itsa-page .btn-whatsapp:hover,
+  .mtd-itsa-page .btn-outline-red:hover { transform: translateY(-2px); }
+  .mtd-itsa-page .btn-red:hover { background: #b92728; }
+  .mtd-itsa-page .btn-outline-red:hover { background: #d63031; color: #fff; }
+  .mtd-itsa-page .section-light { background: #f7f8fa; }
+  .mtd-itsa-page .card-white,
+  .mtd-itsa-page .pricing-card { background: #fff; border: 1px solid #e7e8eb; border-radius: 0.75rem; box-shadow: 0 4px 18px rgba(26, 26, 46, 0.06); }
+  .mtd-itsa-page .pricing-card { border-width: 2px; }
+  .mtd-itsa-page .pricing-card.featured { border-color: #d63031; box-shadow: 0 12px 30px rgba(214, 48, 49, 0.14); }
+  .mtd-itsa-page .card-white:hover,
+  .mtd-itsa-page .pricing-card:hover { transform: translateY(-4px); border-color: #c9a84c; }
+  .mtd-itsa-page .section-label,
+  .mtd-itsa-page .section-label-gold { display: inline-block; margin-bottom: 0.75rem; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .mtd-itsa-page .section-label { color: #b92728; background: rgba(214, 48, 49, 0.1); }
+  .mtd-itsa-page .section-label-gold { color: #d8bb69; background: rgba(201, 168, 76, 0.16); }
+  .mtd-itsa-page .red-divider { height: 3px; width: 60px; margin: 0.8rem auto 0; border-radius: 99px; background: linear-gradient(90deg, #d63031, #c9a84c); }
+  .mtd-itsa-page .step-number { font-family: "Playfair Display", serif; font-size: 4.5rem; font-weight: 800; line-height: 1; color: #d63031; opacity: 0.15; }
+  .mtd-itsa-page .faq-item { border-bottom: none; }
+  @keyframes mtd-itsa-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes mtd-itsa-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(214, 48, 49, 0.45); } 50% { box-shadow: 0 0 0 10px rgba(214, 48, 49, 0); } }
+  .mtd-itsa-page .animate-fade-up { animation: mtd-itsa-fade-up 0.55s ease both; }
+  .mtd-itsa-page .animate-pulse-red { animation: mtd-itsa-pulse 2s ease-in-out infinite; }
+  @media (max-width: 640px) {
+    .mtd-itsa-page .btn-red,
+    .mtd-itsa-page .btn-gold,
+    .mtd-itsa-page .btn-whatsapp,
+    .mtd-itsa-page .btn-outline-red { width: 100%; }
+    .mtd-itsa-page .mtd-itsa-rollout { overflow-x: auto; }
+    .mtd-itsa-page .mtd-itsa-rollout > div { min-width: 620px; }
+    .mtd-itsa-page .mtd-itsa-deadlines { overflow-x: auto; border-radius: 0.75rem; }
+    .mtd-itsa-page .mtd-itsa-deadline-grid { min-width: 580px; }
+  }
 }

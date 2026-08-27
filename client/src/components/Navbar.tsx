@@ -12,6 +12,7 @@ const navLinks = [
   { label: "HOME", href: "/" },
   { label: "SERVICES", href: "/services" },
   { label: "KNOWLEDGE", href: "/knowledge" },
+  { label: "MTD ITSA", href: "/mtd-itsa" },
   { label: "HMRC ENQUIRY", href: "/services/hmrc-tax-enquiry-defence" },
   { label: "CONTACT", href: "/contact" },
 ];
@@ -64,7 +65,7 @@ export default function Navbar() {
             <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
               <Image src={LOGO_URL} alt="Phoenix Tax Accountancy" width={270} height={108} sizes="(max-width: 480px) 228px, (max-width: 1023px) 220px, 280px" className="nav-logo" priority />
             </Link>
-            <div className="nav-desktop-links" style={{ display: "flex", alignItems: "center", gap: "1.75rem" }}>
+            <div className="nav-desktop-links" style={{ display: "flex", alignItems: "center", gap: "1.15rem" }}>
               <span className="nav-accepting"><span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#25d366", display: "inline-block" }} />Accepting New Clients</span>
               <NavLinks />
             </div>

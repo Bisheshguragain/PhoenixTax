@@ -21,6 +21,7 @@ const serviceLinks = [
   { label: "Self Assessment Tax Return", href: "/services/self-assessment" },
   { label: "Personal Tax Return", href: "/services/personal-tax-return" },
   { label: "HMRC Tax Enquiry Defence", href: "/services/hmrc-tax-enquiry-defence" },
+  { label: "MTD ITSA Support", href: "/mtd-itsa" },
 ];
 
 const knowledgeLinks = [
@@ -33,6 +34,7 @@ const knowledgeLinks = [
   { label: "Pension FAQs", href: "/knowledge/hmrc/pensions" },
   { label: "VAT FAQs", href: "/knowledge/vat" },
   { label: "Self Assessment FAQs", href: "/knowledge/self-assessment" },
+  { label: "MTD ITSA Campaign", href: "/mtd-itsa" },
 ];
 
 export default function Footer() {

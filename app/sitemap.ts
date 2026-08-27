@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/knowledge`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/mtd-itsa`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...serviceSlugs.map((slug) => ({ url: `${siteUrl}/services/${slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 })),
     ...UK_LOCATIONS.map((location) => ({ url: `${siteUrl}/accountant-in-${location.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...contabilSlugs.map((slug) => ({ url: `${siteUrl}/contabil-in-${slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 })),

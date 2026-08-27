@@ -19,6 +19,7 @@ export default function SelfAssessmentPage() {
       canonicalPath="/services/self-assessment"
       schemaService={schema}
       breadcrumbLabel="Self Assessment Tax Return"
+      relatedCampaign={{ href: "/mtd-itsa", label: "Explore MTD ITSA support", title: "Preparing for MTD ITSA?", description: "See the practical campaign for digital records, quarterly updates and tailored support for sole traders and landlords." }}
       badgeText="31 January Deadline — Don't Risk a Penalty"
       heroTitle="Self Assessment Tax Returns — Expert Filing for Hounslow, Birmingham & Wolverhampton"
       heroSubtitle="Phoenix Tax Accountancy files self assessment tax returns for sole traders, self-employed individuals, landlords, CIS contractors and higher earners across West London, Birmingham, Dudley and Wolverhampton. We maximise your allowances and ensure accurate, on-time filing."
