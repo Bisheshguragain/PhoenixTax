@@ -10,3 +10,5 @@ The Knowledge hub follows the established Phoenix Tax reference: **dark ink/navy
 - Bright green remains functional only for WhatsApp and client-availability signals. The Knowledge hub uses navy, oxblood, antique gold, white and quiet neutral surfaces.
 - The **fireline** is an organisational rule rather than a decorative border: it separates index, guide, FAQ, official-guidance and service-action formats throughout the Knowledge experience.
 - Knowledge cards are deliberately differentiated: topic cards act as an index, guide groups act as a ledger, FAQ rows act as reference records, official guidance is an authority panel and service CTAs are action panels.
+- The MTD ITSA campaign extends this system with red-and-gold compliance line icons, fireline section markers and deadline-aware adviser language; decorative emoji are not used within campaign cards or category chips.
+- Campaign calls to action identify the filing or reporting action a visitor can take, rather than relying on generic onboarding language.

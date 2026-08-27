@@ -28,6 +28,23 @@ const PHONE_DISPLAY = "0751 807 5357";
 const EMAIL         = "info@phoenixtaxaccountancy.co.uk";
 const WHATSAPP_URL  = `https://wa.me/44${PHONE.replace(/^0/, "")}`;
 
+type CampaignMarkKind = "driver" | "trade" | "delivery" | "digital" | "property" | "adviser" | "deadline" | "secure" | "records";
+
+const CampaignMark = ({ kind, compact = false }: { kind: CampaignMarkKind; compact?: boolean }) => {
+  const marks: Record<CampaignMarkKind, React.ReactNode> = {
+    driver: <><path d="M5 15h14l-1.5-6h-11L5 15Z"/><path d="M7.5 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm9 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 9l1-3h6l1 3"/></>,
+    trade: <><path d="m14 6 4 4M4 20l9-9M5 5l4 4M3 7l4-4 3 3-4 4-3-3Z"/><path d="m14 10 3-3 4 4-3 3"/></>,
+    delivery: <><rect x="5" y="7" width="14" height="12" rx="1"/><path d="m5 10 7 4 7-4M12 14v5"/></>,
+    digital: <><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></>,
+    property: <><path d="m4 11 8-7 8 7v9H4v-9Z"/><path d="M9 20v-5h6v5M9 11h1M14 11h1"/></>,
+    adviser: <><circle cx="12" cy="8" r="3"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6M4 4h16v16H4z"/></>,
+    deadline: <><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M8 3v2M16 3v2"/></>,
+    secure: <><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></>,
+    records: <><path d="M6 4h9l3 3v13H6V4Z"/><path d="M15 4v4h4M9 12h6M9 16h6"/></>,
+  };
+  return <span className={`campaign-mark ${compact ? "campaign-mark-compact" : ""}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{marks[kind]}</svg></span>;
+};
+
 // ── WhatsApp SVG ─────────────────────────────────────────────
 const WaSvg = ({ cls = "w-5 h-5" }: { cls?: string }) => (
   <svg className={cls} fill="currentColor" viewBox="0 0 24 24">
@@ -59,26 +76,26 @@ const CheckSvg = ({ color = "#d63031" }: { color?: string }) => (
 
 // ── Industries ────────────────────────────────────────────────
 const INDUSTRIES = [
-  { icon: "🚕", label: "Uber / Taxi Drivers" },
-  { icon: "🏗️", label: "Construction / CIS" },
-  { icon: "🚚", label: "Transport & Couriers" },
-  { icon: "🛒", label: "Online Sellers" },
-  { icon: "🔧", label: "Plumbers" },
-  { icon: "⚡", label: "Electricians" },
-  { icon: "💻", label: "Freelancers" },
-  { icon: "🏠", label: "Landlords" },
-  { icon: "🎨", label: "Side Hustlers" },
-  { icon: "🍕", label: "Food Delivery" },
+  { kind: "driver" as const, label: "Uber / Taxi Drivers" },
+  { kind: "trade" as const, label: "Construction / CIS" },
+  { kind: "delivery" as const, label: "Transport & Couriers" },
+  { kind: "digital" as const, label: "Online Sellers" },
+  { kind: "trade" as const, label: "Plumbers" },
+  { kind: "trade" as const, label: "Electricians" },
+  { kind: "digital" as const, label: "Freelancers" },
+  { kind: "property" as const, label: "Landlords" },
+  { kind: "adviser" as const, label: "Side Hustlers" },
+  { kind: "delivery" as const, label: "Food Delivery" },
 ];
 
 // ── Who We Help ───────────────────────────────────────────────
 const WHO_WE_HELP = [
-  { icon: "🚕", title: "Uber & Taxi Drivers", highlight: "Mileage & vehicle claims", desc: "We claim every allowable expense — mileage logs, vehicle running costs, insurance, platform fees, and phone bills — to reduce your tax bill significantly." },
-  { icon: "🏗️", title: "Construction Workers (CIS)", highlight: "CIS refunds available", desc: "CIS sub-contractors often overpay tax at 20–30%. We reconcile your deductions, claim tools, materials, PPE, travel and subsistence to maximise your refund." },
-  { icon: "🚚", title: "Transport & Couriers", highlight: "Multi-platform income", desc: "HGV drivers, van couriers, Deliveroo and Amazon Flex riders — we handle mileage claims, vehicle expenses, and multiple platform income reconciliation." },
-  { icon: "🛒", title: "Online Sellers", highlight: "Platform fee deductions", desc: "eBay, Amazon, Etsy, Vinted — we reconcile platform fees, cost of goods, postage, packaging, and home office expenses across all your selling channels." },
-  { icon: "🔧", title: "Plumbers & Electricians", highlight: "Trade expense experts", desc: "Tools, van, materials, PPE, training, and call-out costs — every trade expense properly claimed and your CIS position optimised." },
-  { icon: "💻", title: "Freelancers & Side Hustlers", highlight: "Multiple income streams", desc: "Multiple income streams, home office, equipment, software subscriptions — we untangle complex income sources and file accurately on your behalf." },
+  { kind: "driver" as const, title: "Uber & Taxi Drivers", highlight: "Mileage & vehicle claims", desc: "We claim every allowable expense — mileage logs, vehicle running costs, insurance, platform fees, and phone bills — to reduce your tax bill significantly." },
+  { kind: "trade" as const, title: "Construction Workers (CIS)", highlight: "CIS refunds available", desc: "CIS sub-contractors often overpay tax at 20–30%. We reconcile your deductions, claim tools, materials, PPE, travel and subsistence to maximise your refund." },
+  { kind: "delivery" as const, title: "Transport & Couriers", highlight: "Multi-platform income", desc: "HGV drivers, van couriers, Deliveroo and Amazon Flex riders — we handle mileage claims, vehicle expenses, and multiple platform income reconciliation." },
+  { kind: "digital" as const, title: "Online Sellers", highlight: "Platform fee deductions", desc: "eBay, Amazon, Etsy, Vinted — we reconcile platform fees, cost of goods, postage, packaging, and home office expenses across all your selling channels." },
+  { kind: "trade" as const, title: "Plumbers & Electricians", highlight: "Trade expense experts", desc: "Tools, van, materials, PPE, training, and call-out costs — every trade expense properly claimed and your CIS position optimised." },
+  { kind: "adviser" as const, title: "Freelancers & Side Hustlers", highlight: "Multiple income streams", desc: "Multiple income streams, home office, equipment, software subscriptions — we untangle complex income sources and file accurately on your behalf." },
 ];
 
 // ── Pricing ───────────────────────────────────────────────────
@@ -224,7 +241,7 @@ export default function PhoenixMtdItsaCampaign() {
             {INDUSTRIES.map(ind => (
               <span key={ind.label} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
                 style={{ background: "rgba(255,255,255,0.2)", color: "#fff" }}>
-                {ind.icon} {ind.label}
+                <CampaignMark kind={ind.kind} compact /> {ind.label}
               </span>
             ))}
           </div>
@@ -248,12 +265,12 @@ export default function PhoenixMtdItsaCampaign() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHO_WE_HELP.map(item => (
               <div key={item.title} className="card-white p-6 text-center">
-                <div className="text-4xl mb-3">{item.icon}</div>
+                <div className="mb-3"><CampaignMark kind={item.kind} /></div>
                 <span className="inline-block px-2 py-0.5 rounded text-sm font-semibold mb-2"
                   style={{ background: "rgba(214,48,49,0.08)", color: "#d63031" }}>
                   {item.highlight}
                 </span>
-                <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#1a1a2e" }}>{item.title}</h3>
+                <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "'Inter', sans-serif", color: "#1a1a2e" }}>{item.title}</h3>
                 <p className="text-base leading-relaxed" style={{ color: "#6c757d" }}>{item.desc}</p>
               </div>
             ))}
@@ -441,7 +458,7 @@ export default function PhoenixMtdItsaCampaign() {
                   ))}
                 </ul>
                 <button onClick={scrollToForm} className={`w-full py-3 rounded-md font-bold text-sm ${plan.featured ? "btn-red" : "btn-outline-red"}`}>
-                  Get Started →
+                  Review My Filing Position →
                 </button>
               </div>
             ))}
@@ -463,15 +480,15 @@ export default function PhoenixMtdItsaCampaign() {
             <div className="red-divider" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {[
-              { icon: "🏆", title: "UK-Based Qualified Accountants", desc: "Fully qualified team based in the UK, with deep knowledge of HMRC requirements and industry-specific tax rules." },
-              { icon: "⚡", title: "Fast Turnaround", desc: "We work efficiently to meet your deadlines, even for last-minute submissions and catch-up returns." },
-              { icon: "🔒", title: "Secure & Confidential", desc: "Your data is handled securely with strict adherence to GDPR and data protection regulations." },
-              { icon: "💰", title: "Maximum Refunds", desc: "We proactively identify every allowable expense and deduction to minimise your tax liability." },
+              {[
+              { kind: "adviser" as const, title: "UK-Based Qualified Accountants", desc: "Fully qualified team based in the UK, with deep knowledge of HMRC requirements and industry-specific tax rules." },
+              { kind: "deadline" as const, title: "Deadline-Aware Support", desc: "We work to prepare returns and digital records in time for the relevant filing deadline." },
+              { kind: "secure" as const, title: "Secure & Confidential", desc: "Your data is handled securely with strict adherence to GDPR and data protection regulations." },
+              { kind: "records" as const, title: "Accurate Expense Records", desc: "We review the information available so legitimate business expenses and deductions are recorded correctly." },
             ].map(item => (
               <div key={item.title} className="card-white p-6 text-center">
-                <div className="text-3xl mb-3">{item.icon}</div>
-                <h3 className="text-lg font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#1a1a2e" }}>{item.title}</h3>
+                <div className="mb-3"><CampaignMark kind={item.kind} /></div>
+                <h3 className="text-lg font-bold mb-2" style={{ fontFamily: "'Inter', sans-serif", color: "#1a1a2e" }}>{item.title}</h3>
                 <p className="text-base leading-relaxed" style={{ color: "#6c757d" }}>{item.desc}</p>
               </div>
             ))}
@@ -512,13 +529,13 @@ export default function PhoenixMtdItsaCampaign() {
       </section>
 
       {/* ── FINAL CTA ─────────────────────────────────────── */}
-      <section className="py-20" style={{ background: "#d63031" }}>
+      <section className="py-20 mtd-final-action" style={{ background: "linear-gradient(105deg, #7a1f2c, #bd2d30 58%, #d63031)" }}>
         <div className="container text-center">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Ready to File Your Tax Return?
+            Need to file, catch up or prepare for MTD ITSA?
           </h2>
           <p className="text-base text-white mb-8 max-w-xl mx-auto" style={{ opacity: 0.88 }}>
-            Get started with a free consultation from our qualified UK accountants. No obligation, no pressure.
+            Discuss your records, deadlines and filing position with a qualified UK accountant before your next HMRC action.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <button onClick={scrollToForm}

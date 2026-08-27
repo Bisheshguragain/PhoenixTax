@@ -8,7 +8,7 @@ import PhoenixMtdItsaCampaign from "@/components/PhoenixMtdItsaCampaign";
 const siteUrl = "https://www.phoenixtaxaccountancy.co.uk";
 
 export const metadata: Metadata = {
-  title: "MTD ITSA Accountants for Sole Traders & Landlords",
+  title: "MTD ITSA Support for Sole Traders",
   description: "MTD ITSA, Self Assessment and CIS support for UK sole traders, landlords, drivers and tradespeople. Fixed-price tax help from £150.",
   alternates: { canonical: "/mtd-itsa" },
   openGraph: {
