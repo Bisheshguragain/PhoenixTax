@@ -12,6 +12,7 @@ import Layout from "@/components/Layout";
 const SERVICE_ID = "service_s79ig28";
 const TEMPLATE_ID = "template_yxezmhs";
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "YOUR_EMAILJS_PUBLIC_KEY";
+const EMAILJS_CONFIGURED = PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY";
 
 const UK_PHONE_REGEX = /^(\+44\s?7\d{3}|\(?07\d{3}\)?)\s?\d{3}\s?\d{3}$|^(\+44\s?\d{2,4}|\(?0\d{2,4}\)?)\s?\d{3,4}\s?\d{3,4}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,7 +66,7 @@ export default function ContactPage() {
     if (Object.keys(errs).length > 0) return;
     setStatus("sending");
     try {
-      if (PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY") {
+      if (EMAILJS_CONFIGURED) {
         await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY });
         setStatus("success");
         formRef.current.reset();
@@ -230,7 +231,7 @@ export default function ContactPage() {
                       <button onClick={() => setStatus("idle")} className="btn-phoenix-red" style={{ fontSize: "0.875rem" }}>Send Another</button>
                     </div>
                   ) : (
-                    <form ref={formRef} onSubmit={handleSubmit} noValidate>
+                    <form ref={formRef} onSubmit={handleSubmit} noValidate data-emailjs-configured={EMAILJS_CONFIGURED ? "true" : "false"}>
 
                       {/* Name + Phone */}
                       <div className="contact-form-row">
