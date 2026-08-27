@@ -36,7 +36,7 @@ interface FormErrors {
 
 export default function EnquiryForm({ serviceTitle = "Free Consultation", urgencyMessage }: EnquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "configuration-error">("idle");
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [privacyChecked, setPrivacyChecked] = useState(false);
@@ -91,15 +91,7 @@ export default function EnquiryForm({ serviceTitle = "Free Consultation", urgenc
         setTouched({});
         setErrors({});
       } else {
-        const name = data.get("from_name") || "";
-        const email = data.get("from_email") || "";
-        const phone = data.get("phone") || "";
-        const service = data.get("service") || serviceTitle;
-        const message = data.get("message") || "";
-        const subject = `New Enquiry from ${name} — ${service}`;
-        const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}\n\nPrivacy Policy: Agreed\nTerms of Business: Agreed`;
-        window.location.href = `mailto:info@phoenixtaxaccountancy.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus("success");
+        setStatus("configuration-error");
       }
     } catch {
       setStatus("error");
@@ -366,6 +358,17 @@ export default function EnquiryForm({ serviceTitle = "Free Consultation", urgenc
                   <a href="tel:+447518075357" style={{ color: "#c9a84c", fontWeight: "700" }}>0751 807 5357</a>{" "}
                   or email{" "}
                   <a href="mailto:info@phoenixtaxaccountancy.co.uk" style={{ color: "#c9a84c", fontWeight: "700" }}>info@phoenixtaxaccountancy.co.uk</a>
+                </p>
+              </div>
+            )}
+
+            {status === "configuration-error" && (
+              <div role="alert" style={{ backgroundColor: "rgba(214,48,49,0.15)", border: "1px solid rgba(214,48,49,0.4)", borderRadius: "7px", padding: "0.75rem 1rem", marginTop: "0.75rem", textAlign: "center" }}>
+                <p style={{ color: "#ffb3b3", fontSize: "0.82rem", margin: 0, lineHeight: "1.55" }}>
+                  This online form is temporarily unavailable. Please call{" "}
+                  <a href="tel:+447518075357" style={{ color: "#c9a84c", fontWeight: "700" }}>0751 807 5357</a>{" "}
+                  or email{" "}
+                  <a href="mailto:info@phoenixtaxaccountancy.co.uk" style={{ color: "#c9a84c", fontWeight: "700" }}>info@phoenixtaxaccountancy.co.uk</a>.
                 </p>
               </div>
             )}
